@@ -1,0 +1,49 @@
+# Composed from effigy-analytics-umbrella docs/standards/pre-commit/
+# (base.yaml + python.yaml + go.yaml).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: check-yaml
+      - id: check-json
+        exclude: (^|/)tsconfig.*\.json$
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+        args: [-ignore, 'SC[0-9]+:(info|style):']
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor
+        args: [--min-severity, medium, --min-confidence, high]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: gofmt
+        name: gofmt
+        entry: tools/hooks/go.sh fmt
+        language: script
+        files: \.go$
+        verbose: true
+      - id: go_vet
+        name: go vet
+        entry: tools/hooks/go.sh vet
+        language: script
+        files: \.go$
+        require_serial: true
+        verbose: true
